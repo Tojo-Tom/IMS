@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{% block object-tools %}
+{{ block.super }}
+{% if original %}
+  {% if request.user.is_superuser %}
+  <li>
+    <a class="download-btn addlink" href="{% url 'admin:myapp_register_export_pdf' original.id %}" target="_blank" rel="noopener noreferrer" onclick="return confirm('Download PDF for {{ original.fname }}?')">{% trans "Download PDF" %}</a>
+  </li>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Table 03</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="{% static 'list/css/style.css' %}">
+
+	</head>
+	<body>
+	<section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<h4 class="text-center mb-4">User Applications</h4>
+					<div class="table-wrap">
+						<table class="table">
+					    <thead class="thead-primary">
+					      <tr>
+					        <th>Application Id</th>
+					        <th>Username</th>
+					        <th>Application Date</th>
+					        <th>Scheme Name</th>
+							<th>Scheme Amount</th>
+							<th>Premium Amount</th>
+							<th>Maturity Amount</th>
+							<th>Status</th>
+					      </tr>
+					    </thead>
+					    <tbody>
+						{% for j in brec %}
+					      <tr>
+					        <th scope="row" class="scope" >{{j.ano}}</th>
+					        <td>{{j.uname}}</td>
+					        <td>{{j.adate}}</td>
+					        <td>{{j.sname}}</td>
+							<td>{{j.samount}}</td>
+							<td>{{j.pamount}}</td>
+							<td>{{j.mamount}}</td>
+							<td>{{j.status}}</td>
+					      </tr>
+						{% endfor %}
+
+					    </tbody>
+					  </table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script src="{% static 'list/js/jquery.min.js' %}"></script>
+  <script src="{% static 'list/js/popper.js' %}"></script>
+  <script src="{% static 'list/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'list/js/main.js' %}"></script>
+
+	</body>
+</html>
+

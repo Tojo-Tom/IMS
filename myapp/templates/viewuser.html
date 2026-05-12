@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Table 03</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="{% static 'list/css/style.css' %}">
+
+	</head>
+	<body>
+	<section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<h4 class="text-center mb-4">Users</h4>
+					<div class="table-wrap">
+						<table class="table">
+					    <thead class="thead-primary">
+					      <tr>
+					        <th>User Id</th>
+					        <th>Full Name</th>
+					        <th>E-mail</th>
+					        <th>Phone</th>
+							<th>photo</th>
+
+							  <th >Action</th>
+					      </tr>
+					    </thead>
+					    <tbody>
+						{% for j in brec %}
+					      <tr>
+					        <th scope="row" class="scope" >{{j.id}}</th>
+					        <td>{{j.fname}}</td>
+					        <td>{{j.email}}</td>
+					        <td>{{j.phn}}</td>
+							<td><img  src="{{j.photo.url}}" alt=""  width="150" height="200"></td>
+							  <td><a href="/du/{{j.id}}/">Delete user</a></td>
+					      </tr>
+						{% endfor %}
+
+					    </tbody>
+					  </table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script src="{% static 'list/js/jquery.min.js' %}"></script>
+  <script src="{% static 'list/js/popper.js' %}"></script>
+  <script src="{% static 'list/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'list/js/main.js' %}"></script>
+
+	</body>
+</html>
+

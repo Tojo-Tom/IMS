@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Simple Sidebar - Start Bootstrap Template</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{% static 'admin/assets/favicon.ico' %}" />
+        <!-- Core theme CSS (includes Bootstrap)--> 
+        <link href="{% static 'admin/css/styles.css' %}" rel="stylesheet" />
+        <!-- Custom admin CSS for download button -->
+        <link href="{% static 'admin/css/custom_admin.css' %}" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar-->
+            <div class="border-end bg-white" id="sidebar-wrapper">
+                <div class="sidebar-heading border-bottom bg-light">Insurance Management</div>
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/ap/">Dashboard</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/as/">Add Scheme</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/ls/">Edit Scheme</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/aap/">View Applications</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/avp/">View policies</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/vu/">View User</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/addcat/">Add Category</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/vc/">View Category</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/ac/">Manage Claims</a>
+                </div>
+            </div>
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper">
+                <!-- Top navigation-->
+                <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <button class="btn btn-primary" id="sidebarToggle">Toggle Menu</button>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                                <li class="nav-item active"><a class="nav-link" href="/home/">Logout</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </nav>
+                <!-- Page content-->
+                <div class="container-fluid">
+                    <h1 class="mt-4">Admin Page</h1>
+                    <p> Admin Page of Insurance Management System</p><br><br>
+
+		<section class="tiles-container">
+			<div class="tile">
+				<h2>No.of Schemes</h2>
+				<p>
+                    {{schemes}}
+				</p>
+			</div><br>
+
+			<div class="tile">
+				<h2>No.of Categories</h2>
+				<p>
+                    {{cate}}
+				</p>
+			</div><br>
+
+			<div class="tile">
+				<h2>No.of Users</h2>
+				<p>
+                    {{us}}
+				</p>
+			</div>
+
+		</section>
+
+        <div style="margin-top:30px; padding:20px; background-color:#f8f9fa; border-radius:8px; border:1px solid #dee2e6;">
+            <h3 style="margin-bottom:15px; color:#2c3e50;">Export Reports</h3>
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <a href="{% url 'download_admin_report' %}" 
+                   class="btn btn-primary" 
+                   style="padding:12px 24px; text-decoration:none; border-radius:5px; font-weight:bold; background-color:#007bff; color:white; display:inline-block;"
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   onclick="return confirm('Download comprehensive admin report PDF?')">
+                    📥 Download Complete Admin Report (PDF)
+                </a>
+                {% if request.user.is_superuser %}
+                <a href="{% url 'admin_export_all_users_pdf' %}" 
+                   class="btn btn-secondary" 
+                   style="padding:12px 24px; text-decoration:none; border-radius:5px; font-weight:bold; background-color:#6c757d; color:white; display:inline-block;"
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   onclick="return confirm('Download PDF for all users?')">
+                    📥 Download All Users (PDF)
+                </a>
+                {% endif %}
+            </div>
+            <p style="margin-top:15px; color:#6c757d; font-size:14px;">
+                The complete admin report includes: Summary statistics, Categories, Insurance Schemes, Users, Applications, and Claims.
+            </p>
+        </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="{% static 'admin/js/scripts.js' %}"></script>
+    </body>
+</html>

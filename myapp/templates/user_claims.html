@@ -1,0 +1,87 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>My Claims</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="{% static 'list/css/style.css' %}">
+
+	</head>
+	<body>
+	<section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2>My Insurance Claims</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-wrap">
+						<table class="table">
+					    <thead class="thead-primary">
+					      <tr>
+					        <th>Claim ID</th>
+					        <th>Policy</th>
+					        <th>Claim Type</th>
+					        <th>Amount</th>
+					        <th>Incident Date</th>
+					        <th>Status</th>
+					        <th>Submitted Date</th>
+					      </tr>
+					    </thead>
+					    <tbody>
+						{% for claim in claims %}
+					      <tr>
+					        <th scope="row" class="scope">{{claim.claim_id}}</th>
+					        <td>{{claim.policy_id.sname}}</td>
+					        <td>{{claim.claim_type}}</td>
+					        <td>₹{{claim.claim_amount}}</td>
+					        <td>{{claim.incident_date}}</td>
+					        <td>
+					        	{% if claim.status == 'Submitted' %}
+					        		<span class="badge badge-warning">{{claim.status}}</span>
+					        	{% elif claim.status == 'Approved' %}
+					        		<span class="badge badge-success">{{claim.status}}</span>
+					        	{% elif claim.status == 'Rejected' %}
+					        		<span class="badge badge-danger">{{claim.status}}</span>
+					        	{% else %}
+					        		<span class="badge badge-info">{{claim.status}}</span>
+					        	{% endif %}
+					        </td>
+					        <td>{{claim.submission_date}}</td>
+					      </tr>
+						{% endfor %}
+
+					    </tbody>
+					  </table>
+					</div>
+				</div>
+			</div>
+			<div class="row mt-4">
+				<div class="col-md-12 text-center">
+					<a href="/sc/" class="btn btn-primary">Submit New Claim</a>
+					<a href="/uvp/" class="btn btn-secondary">Back to Policies</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script src="{% static 'list/js/jquery.min.js' %}"></script>
+  <script src="{% static 'list/js/popper.js' %}"></script>
+  <script src="{% static 'list/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'list/js/main.js' %}"></script>
+
+	</body>
+</html>
+
+
+
+
+

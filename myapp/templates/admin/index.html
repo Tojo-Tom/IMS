@@ -1,0 +1,14 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+{{ block.super }}
+{% if request.user.is_superuser %}
+  <div class="module" style="margin-top:1em;">
+    <h2>Quick Actions</h2>
+    <div class="dashboard-item">
+      <a class="download-btn" href="{% url 'admin_export_all_users_pdf' %}" target="_blank" rel="noopener noreferrer" onclick="return confirm('Download PDF for all users?')">Download all users (PDF)</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

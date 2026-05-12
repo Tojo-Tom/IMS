@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Process Claim</title>
+
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="{% static 'reg/fonts/material-icon/css/material-design-iconic-font.min.css' %}">
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="{% static 'reg/css/style.css' %}">
+</head>
+<body>
+
+    <div class="main">
+        <div class="container">
+            <form method="POST" class="appointment-form" id="appointment-form">
+                {% csrf_token %}
+                <h2>Process Claim #{{claim.claim_id}}</h2>
+                
+                <div class="form-group-1">
+                    <h3>Claim Details</h3>
+                    <p><strong>Policyholder:</strong> {{claim.username}}</p>
+                    <p><strong>Policy:</strong> {{claim.policy_id.sname}} (Policy #{{claim.policy_id.ano}})</p>
+                    <p><strong>Claim Type:</strong> {{claim.claim_type}}</p>
+                    <p><strong>Claim Amount:</strong> ₹{{claim.claim_amount}}</p>
+                    <p><strong>Incident Date:</strong> {{claim.incident_date}}</p>
+                    <p><strong>Description:</strong> {{claim.description}}</p>
+                    <p><strong>Submitted Date:</strong> {{claim.submission_date}}</p>
+                    <p><strong>Current Status:</strong> {{claim.status}}</p>
+                    
+                    {% if claim.supporting_documents %}
+                    <p><strong>Supporting Documents:</strong> <a href="{{claim.supporting_documents.url}}" target="_blank">View Document</a></p>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <h3>Admin Decision</h3>
+                    
+                    <select name="status" id="status" required>
+                        <option value="">Select Status</option>
+                        <option value="Approved" {% if claim.status == 'Approved' %}selected{% endif %}>Approve</option>
+                        <option value="Rejected" {% if claim.status == 'Rejected' %}selected{% endif %}>Reject</option>
+                        <option value="Under Review" {% if claim.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                    </select>
+                    
+                    <input type="number" name="approved_amount" id="approved_amount" placeholder="Approved Amount (if different from claim amount)" value="{{claim.approved_amount|default:''}}" />
+                    
+                    <textarea name="admin_notes" id="admin_notes" placeholder="Admin Notes and Comments" required>{{claim.admin_notes|default:''}}</textarea>
+                    
+                <div class="form-submit">
+                    <input type="submit" name="submit" id="submit" class="submit" value="Process Claim" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'reg/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'reg/js/main.js' %}"></script>
+</body>
+</html>
+
+
+
+
+

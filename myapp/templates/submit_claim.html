@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Submit Claim</title>
+
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="{% static 'reg/fonts/material-icon/css/material-design-iconic-font.min.css' %}">
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="{% static 'reg/css/style.css' %}">
+</head>
+<body>
+
+    <div class="main">
+        <div class="container">
+            <form method="POST" class="appointment-form" id="appointment-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                <h2>Submit Insurance Claim</h2>
+                <div class="form-group-1">
+                    
+                    <select name="policy_id" id="policy_id" required>
+                        <option value="">Select Policy</option>
+                        {% for policy in policies %}
+                        <option value="{{policy.id}}">{{policy.sname}} - Policy #{{policy.ano}}</option>
+                        {% endfor %}
+                    </select>
+
+                    <input type="text" name="claim_type" id="claim_type" placeholder="Claim Type (e.g., Medical, Accident, Property)" required />
+                    
+                    <input type="number" name="claim_amount" id="claim_amount" placeholder="Claim Amount" required />
+                    
+                    <input type="date" name="incident_date" id="incident_date" placeholder="Incident Date" required />
+                    
+                    <textarea name="description" id="description" placeholder="Detailed Description of the Incident" required></textarea>
+                    
+                    <input type="file" name="supporting_documents" id="supporting_documents" placeholder="Supporting Documents (Optional)" />
+                    
+                <div class="form-submit">
+                    <input type="submit" name="submit" id="submit" class="submit" value="Submit Claim" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'reg/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'reg/js/main.js' %}"></script>
+</body>
+</html>
+
+
+
+
+

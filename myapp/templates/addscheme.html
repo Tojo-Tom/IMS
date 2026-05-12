@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>RegistrationForm_v1 by Colorlib</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		
+		<!-- MATERIAL DESIGN ICONIC FONT -->
+		<link rel="stylesheet" href="{% static 'addsch/fonts/material-design-iconic-font/css/material-design-iconic-font.min.css' %}">
+
+		<!-- STYLE CSS -->
+		<link rel="stylesheet" href="{% static 'addsch/css/style.css' %}">
+	</head>
+
+	<body>
+
+		<div class="wrapper" style="background-image: url('{% static 'addsch/images/insure.jpg' %}');">
+			<div class="inner">
+				
+				<form method="POST" enctype="multipart/form-data" >
+					{% csrf_token %}
+					<h3>Add Scheme</h3>
+					<div class="form-wrapper">
+						<input type="text" placeholder="Scheme Code" class="form-control" name="scode">
+						<input type="text" placeholder="Scheme Name" class="form-control" name="sname">
+					</div>
+					<div class="form-wrapper">
+						<textarea name="desc" placeholder="Description"></textarea>
+						
+					</div>
+					<div class="form-wrapper">
+						<input type="number" placeholder="Scheme Amount" name="samount" class="form-control">
+						<textarea name="cdetails" placeholder="Coverage Details"></textarea>
+						<input type="number" placeholder="Maturity Amount" name="mamount" class="form-control">
+						<input type="number" placeholder="Premium Amount" name="pamount" class="form-control">
+					</div>
+					<div class="form-wrapper">
+						<select name="mode" id="" class="form-control">
+							<option value="" disabled selected>Mode</option>
+							<option  value="yearly">Yearly</option>
+							<option value="half yearly">Half yearly</option>
+							<option value="Quarter yearly">Quarter yearly</option>
+						</select>
+						
+					</div>
+					<div class="form-wrapper">
+						<input type="text" placeholder="Coverage Period" name="cperiod" class="form-control">
+						<textarea name="plimits" placeholder="Policy Limits"></textarea>
+						<textarea name="exclusion" placeholder="Exclusions"></textarea>
+						<textarea name="dreq" placeholder="Documents Required"></textarea>
+					</div>
+					<div class="form-wrapper">
+						<input type="file" placeholder="Photo" name="photo" class="form-control">
+					</div>
+					<div class="form-wrapper">
+						<input type="text" placeholder="E-mail" name="email" class="form-control">
+					</div>
+					<div class="form-wrapper">
+						<select name="itype" id="" class="form-control">
+							<option value="" disabled selected>Category</option>
+							{% for j in brec %}
+							<option  value="{{j.cname}}">{{j.cname}}</option>
+							{% endfor %}
+						</select>
+
+					</div>
+					<button>Add Scheme
+						<i class="zmdi zmdi-arrow-right"></i>
+					</button>
+				</form>
+			</div>
+		</div>
+		
+	</body>
+</html>
